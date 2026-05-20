@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSCL O&M Bid Proposal - Aditi Development IT India</title>
+    <!-- Tailwind CSS (V4) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+        
+        body {
+            /* Using a highly professional, clean corporate font stack */
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        .heading-font {
+            font-family: 'Merriweather', serif;
+        }
+
+        /* Custom scrollbar for a clean desktop feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        .slide-container {
+            perspective: 1200px;
+        }
+
+        /* Smooth, professional fade transitions */
+        .slide-enter {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+
+        .slide-active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        
+        /* Corporate Card Styling */
+        .corporate-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        
+        .corporate-header {
+            background: #0f172a;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body class="min-h-screen overflow-x-hidden flex flex-col justify-between">
+
+    <!-- Top Navigation Header -->
+    <header class="corporate-header px-6 py-4 flex items-center justify-between sticky top-0 z-40 border-b-4 border-blue-600">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded bg-white flex items-center justify-center text-blue-700 shadow-md">
+                <i class="fa-solid fa-landmark-dome text-2xl"></i>
+            </div>
+            <div>
+                <span class="text-xs font-semibold text-blue-200 uppercase tracking-wider block">Official Tender Submission</span>
+                <h1 class="text-lg font-bold text-white tracking-tight">Aditi Development Information Technology India Pvt. Ltd.</h1>
+            </div>
+        </div>
+        
+        <div class="hidden md:flex items-center gap-6">
+            <div class="text-right">
+                <span class="text-xs text-slate-300 block font-medium uppercase tracking-wider">Tender Reference No.</span>
+                <span class="text-sm text-white font-bold tracking-widest">BSCL/2026/91</span>
+            </div>
+            <div class="h-8 w-[1px] bg-slate-600"></div>
+            <button onclick="toggleSpeakerNotes()" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 px-4 py-2 rounded text-sm text-white transition-all cursor-pointer shadow-sm">
+                <i class="fa-solid fa-file-contract text-blue-400"></i>
+                <span id="notes-btn-text">View Proposal Rationale</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Presentation Space -->
+    <main class="flex-grow flex flex-col lg:flex-row p-4 md:p-6 lg:p-8 gap-6 max-w-7xl mx-auto w-full items-stretch">
+        
+        <!-- Left Side: Interactive Slide Deck Card -->
+        <div class="flex-grow flex flex-col justify-between corporate-card rounded-xl p-8 md:p-12 relative overflow-hidden min-h-[600px] lg:min-h-[650px] slide-container w-full lg:w-3/4">
+            
+            <!-- Subtle corporate watermark -->
+            <div class="absolute -bottom-24 -right-24 text-slate-100 opacity-50 pointer-events-none">
+                <i class="fa-solid fa-building-columns text-[300px]"></i>
+            </div>
+
+            <!-- Slide Body Container -->
+            <div id="slide-content-wrapper" class="slide-enter h-full flex flex-col justify-between relative z-10">
+                <!-- Dynamic slide code injected here by JS -->
+            </div>
+
+        </div>
+
+        <!-- Right Side: Proposal Rationale Side Drawer -->
+        <aside id="speaker-notes-drawer" class="w-full lg:w-1/4 bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col justify-between shadow-inner transition-all duration-300 relative">
+            <div class="space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                    <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-check text-blue-600"></i> Executive Rationale
+                    </h3>
+                </div>
+                
+                <div id="dynamic-speaker-notes" class="text-sm text-slate-600 space-y-4 leading-relaxed max-h-[450px] overflow-y-auto pr-2">
+                    <!-- Dynamic Notes Injected Here -->
+                </div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-5 mt-6 space-y-3">
+                <span class="text-xs text-slate-500 font-bold uppercase tracking-widest block">Simulation Controls</span>
+                <div class="grid grid-cols-2 gap-3 text-sm">
+                    <button onclick="toggleAutoplay()" id="autoplay-btn" class="flex items-center justify-center gap-2 py-2 rounded bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 transition-all cursor-pointer font-medium shadow-sm">
+                        <i class="fa-solid fa-play text-emerald-600"></i> Autoplay
+                    </button>
+                    <button onclick="resetCalculator()" class="flex items-center justify-center gap-2 py-2 rounded bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 transition-all cursor-pointer font-medium shadow-sm">
+                        <i class="fa-solid fa-rotate-left text-blue-600"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Bottom Navigation Control Panel -->
+    <footer class="bg-slate-100 border-t border-slate-200 py-4 px-6 sticky bottom-0 z-40">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            
+            <!-- Slide Selection dropdown list -->
+            <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
+                <label for="slide-selector" class="text-xs font-bold text-slate-500 uppercase tracking-widest whitespace-nowrap">Navigate Document:</label>
+                <select id="slide-selector" onchange="jumpToSlide(this.value)" class="bg-white border border-slate-300 text-sm text-slate-700 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-sm w-64 text-ellipsis">
+                    <!-- Dropdown Options Generated Dynamically -->
+                </select>
+            </div>
+
+            <!-- Central Slide Dot Indicators -->
+            <div class="hidden sm:flex items-center gap-2" id="slide-dots-container">
+                <!-- Dots Generated Dynamically -->
+            </div>
+
+            <!-- Prev/Next Controls -->
+            <div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
+                <button onclick="prevSlide()" class="flex items-center justify-center gap-2 bg-white hover:bg-slate-50 disabled:opacity-50 disabled:pointer-events-none border border-slate-300 px-5 py-2 rounded text-sm text-slate-700 transition-all cursor-pointer font-semibold shadow-sm" id="prev-btn">
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+                <span class="text-sm text-slate-500 font-bold tracking-widest" id="slide-fraction-indicator">
+                    1 / 9
+                </span>
+                <button onclick="nextSlide()" class="flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800 border border-transparent px-6 py-2 rounded text-sm text-white shadow-md transition-all cursor-pointer font-semibold" id="next-btn">
+                    Next Section <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Interactive Data & Script Core Engine -->
+    <script>
+        // Total slide contents setup with professional, comprehensive government-tender proposals
+        const slides = [
+            {
+                title: "Cover & Strategic Vision",
+                render: function() {
+                    return `
+                        <div class="space-y-6 flex-grow flex flex-col justify-center">
+                            <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-800 border border-blue-200 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase w-fit">
+                                <i class="fa-solid fa-file-contract"></i> Formal Tender Proposal
+                            </div>
+                            <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight heading-font">
+                                Proposal for the Operation & Maintenance of <br>
+                                <span class="text-blue-700">River Front Development</span>
+                            </h1>
+                            <p class="text-base text-slate-600 leading-relaxed mt-4 max-w-3xl">
+                                Submitted by <strong>Aditi Development Information Technology India Pvt. Ltd.</strong> <br>
+                                For the comprehensive beautification, operation, and public recreational management of <strong>Barari Ghat</strong> and <strong>Jogsar Ghat</strong> under the Smart City Mission.
+                            </p>
+                        </div>
+                        
+                        <div class="pt-8 border-t border-slate-200 mt-8">
+                            <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-4"><i class="fa-solid fa-bullseye text-blue-600 mr-2"></i> Alignment with Bhagalpur Smart City Vision</h4>
+                            <p class="text-sm text-slate-600 italic mb-4">"Citizens of Bhagalpur collectively envision a progressive city, dedicated towards promoting its unique identity, good governance, and enhanced quality of life."</p>
+                            <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                                <div class="bg-slate-50 p-3 border border-slate-200 rounded text-center">
+                                    <span class="block text-blue-700 mb-1"><i class="fa-solid fa-gavel"></i></span>
+                                    <span class="text-[11px] font-bold uppercase text-slate-700">Sushaasit<br>Bhagalpur</span>
+                                </div>
+                                <div class="bg-slate-50 p-3 border border-slate-200 rounded text-center">
+                                    <span class="block text-emerald-600 mb-1"><i class="fa-solid fa-chart-line"></i></span>
+                                    <span class="text-[11px] font-bold uppercase text-slate-700">Samrudh<br>Bhagalpur</span>
+                                </div>
+                                <div class="bg-slate-50 p-3 border border-slate-200 rounded text-center">
+                                    <span class="block text-amber-600 mb-1"><i class="fa-solid fa-truck-fast"></i></span>
+                                    <span class="text-[11px] font-bold uppercase text-slate-700">Gatimaan<br>Bhagalpur</span>
+                                </div>
+                                <div class="bg-slate-50 p-3 border border-slate-200 rounded text-center">
+                                    <span class="block text-purple-600 mb-1"><i class="fa-solid fa-city"></i></span>
+                                    <span class="text-[11px] font-bold uppercase text-slate-700">Sudrid<br>Bhagalpur</span>
+                                </div>
+                                <div class="bg-slate-50 p-3 border border-slate-200 rounded text-center">
+                                    <span class="block text-rose-600 mb-1"><i class="fa-solid fa-users"></i></span>
+                                    <span class="text-[11px] font-bold uppercase text-slate-700">Sarvabhoumik<br>Vikas</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                },
+                speakerNotes: `
+                    <p><strong>Opening Strategy:</strong> Begin by reinforcing our understanding of the broader vision. We are not just a maintenance crew; we are partners in building the "Smart City - My Dream City" vision.</p>
+                    <p><strong>Key Alignment:</strong> Explicitly mention the five goals listed in the RFP (Sushaasit, Samrudh, Gatimaan, Sudrid, Sarvabhoumik Vikas). This demonstrates that Aditi Development has thoroughly reviewed and integrated the city's foundational documents into our operational philosophy.</p>
+                `
+            },
+            {
+                title: "Project Scope & Asset Inventory",
+                render: function() {
+                    return `
+                        <div class="space-y-6">
+                            <div class="border-b border-slate-200 pb-4 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-blue-600 tracking-widest uppercase">Section 1.1</span>
+                                    <h2 class="text-2xl font-bold text-slate-900 mt-1 heading-font">Proposed Scope of Asset Management</h2>
+                                </div>
+                                <div class="flex bg-slate-100 border border-slate-200 p-1 rounded">
+                                    <button onclick="toggleAssetGhat('barari')" id="ghat-btn-barari" class="px-4 py-2 rounded text-sm font-bold transition-all cursor-pointer bg-blue-700 text-white shadow">Barari Ghat</button>
+                                    <button onclick="toggleAssetGhat('jogsar')" id="ghat-btn-jogsar" class="px-4 py-2 rounded text-sm font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900">Jogsar Ghat</button>
+                                </div>
+                            </div>
+
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Aditi Development proposes a comprehensive management framework for the following infrastructural assets, ensuring proper illumination, public safety, utility access, and secure environments for high-footfall events (e.g., Chhath Puja).
+                            </p>
+
+                            <!-- Interactive asset containers -->
+                            <div id="asset-matrix-content" class="transition-all duration-300 min-h-[220px]">
+                                <!-- Generated Dynamically Below -->
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-50 border border-emerald-200 rounded p-4 flex gap-3 items-center text-sm text-emerald-800 mt-6 shadow-sm">
+                            <i class="fa-solid fa-tree text-lg shrink-0 text-emerald-600"></i>
+                            <span class="leading-relaxed"><strong>Ecological Commitment:</strong> We acknowledge the site's location within the <strong>Vikramshila Gangetic Dolphin Sanctuary</strong>. We take full responsibility for obtaining all statutory clearances and ensuring zero-impact ecological operations.</span>
+                        </div>
+                    `;
+                },
+                speakerNotes: `
+                    <p><strong>Interactive Demonstration:</strong> Use the buttons to toggle between Barari and Jogsar Ghats. This visually confirms to the evaluation committee that our team has completely mapped the asset inventory.</p>
+                    <p><strong>Value Addition:</strong> Highlight our readiness to manage specific cultural features, such as the dedicated Ganga Aarti platforms and viewing points, ensuring they remain pristine for religious and tourist activities.</p>
+                `
+            },
+            {
+                title: "Statutory Compliance Declaration",
+                render: function() {
+                    return `
+                        <div class="space-y-6">
+                            <div class="border-b border-slate-200 pb-4">
+                                <span class="text-xs font-bold text-blue-600 tracking-widest uppercase">Section 1.2</span>
+                                <h2 class="text-2xl font-bold text-slate-900 mt-1 heading-font">Declaration of Corporate Eligibility</h2>
+                            </div>
+
+                            <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r shadow-sm">
+                                <p class="text-sm text-slate-700 font-medium flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-info text-blue-600 mt-0.5"></i>
+                                    Aditi Development Information Technology India Pvt. Ltd. officially affirms that we meet and exceed all technical, financial, and legal eligibility criteria mandated by BSCL. All supporting documentary evidence is provided in the primary bid envelope.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+                                <div class="p-4 rounded border border-slate-200 bg-white shadow-sm flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded bg-slate-100 flex items-center justify-center text-slate-700 shrink-0"><i class="fa-solid fa-scale-balanced text-lg"></i></div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-slate-900">Legal & Tax Credentials</h4>
+                                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">Possession of valid corporate Aadhaar, PAN, GST Registration, and consistently filed Last Quarter GST Return Certificates.</p>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded border border-slate-200 bg-white shadow-sm flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded bg-slate-100 flex items-center justify-center text-slate-700 shrink-0"><i class="fa-solid fa-hard-hat text-lg"></i></div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-slate-900">Labor Welfare Infrastructure</h4>
+                                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">Full compliance established with active E.P.F Registration, E.P.F Return Challans, ESIC certificates, and certified labor licenses.</p>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded border border-slate-200 bg-white shadow-sm flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded bg-slate-100 flex items-center justify-center text-slate-700 shrink-0"><i class="fa-solid fa-chart-pie text-lg"></i></div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-slate-900">Financial Solvency</h4>
+                                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">Average Annual Turnover safely exceeding the <strong>₹50,00,000 (Fifty Lakhs)</strong> requirement across the last three audited financial years. No negative turnovers reported.</p>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded border border-slate-200 bg-white shadow-sm flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded bg-slate-100 flex items-center justify-center text-slate-700 shrink-0"><i class="fa-solid fa-file-shield text-lg"></i></div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-slate-900">Background Integrity</h4>
+                                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">Affidavit submitted confirming non-blacklisting, zero pending court cases, supported by a formal Character Certificate issued by the Senior Superintendent of Police (S.P.).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                },
+                speakerNotes: `
+                    <p><strong>Tone Check:</strong> Deliver this section with absolute certainty. The goal is to assure the board that awarding the contract to Aditi Development carries zero administrative risk.</p>
+                    <p><strong>Financial Anchor:</strong> Reiterating our strong turnover (> ₹50L) proves we have the liquidity to manage wages and utilities without relying on daily toll collections to survive.</p>
+                `
+            },
+            {
+                title: "Proposed Maintenance Methodology",
+                render: function() {
+                    return `
+                        <div class="space-y-6">
+                            <div class="border-b border-slate-200 pb-4">
+                                <span class="text-xs font-bold text-blue-600 tracking-widest uppercase">Section 2.1 - SOP Adoption</span>
+                                <h2 class="text-2xl font-bold text-slate-900 mt-1 heading-font">Standard Operating Procedures</h2>
+                            </div>
+
+                            <p class="text-sm text-slate-600">We propose a strict adherence to the mandated SOPs, ensuring the longevity of urban infrastructure through proactive repair and rigorous sanitation schedules.</p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                                <div class="p-5 rounded border border-slate-200 bg-white shadow-sm space-y-3 border-t-4 border-t-blue-500">
+                                    <h4 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-water text-blue-500 mr-2"></i> Ghats & Promenades</h4>
+                                    <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4 marker:text-blue-500">
+                                        <li>Daily cleaning of steps & promenade.</li>
+                                        <li>Garbage removal to Nagar Nigam points.</li>
+                                        <li>Periodical application of Bleaching Powder and lime dust to prevent biological hazards and slip risks.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-5 rounded border border-slate-200 bg-white shadow-sm space-y-3 border-t-4 border-t-cyan-500">
+                                    <h4 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-restroom text-cyan-500 mr-2"></i> Public Toilet Blocks</h4>
+                                    <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4 marker:text-cyan-500">
+                                        <li>Sanitization of pans/urinals with Harpic/Hydrochloric acid <strong>3 times a day</strong>.</li>
+                                        <li>Ceramic tiles scrubbed 2 times a day.</li>
+                                        <li>Continuous restocking of handwash/phenol.</li>
+                                        <li>Proactive plumbing repair (bibcock, stopcock, waste pipes, motors).</li>
+                                        <li>Tile repair using proper adhesive materials.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-5 rounded border border-slate-200 bg-white shadow-sm space-y-3 border-t-4 border-t-slate-800">
+                                    <h4 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-toolbox text-slate-700 mr-2"></i> Assets & Administration</h4>
+                                    <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4 marker:text-slate-700">
+                                        <li>Periodical buffing and structural repair of S.S. Hand Rails and Dustbins.</li>
+                                        <li>Daily clearance of all 15+ dustbins.</li>
+                                        <li><strong>Setup of Site Office:</strong> Fully equipped with furniture, almirahs, computer, and local manager to oversee operations.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                },
+                speakerNotes: `
+                    <p><strong>Methodology Focus:</strong> Draw attention to the specifics we have extracted from the RFP. Mentioning terms like "bibcock, stopcock" and "adhesive materials for tiles" proves we read the engineering requirements, not just the sweeping requirements.</p>
+                    <p><strong>Site Presence:</strong> Confirm our commitment to establishing a fully functional administrative site office on our own dime, providing a centralized point for government inspectors to interact with our team.</p>
+                `
+            },
+            {
+                title: "Workforce & Logistics Allocation",
+                render: function() {
+                    return `
+                        <div class="space-y-6">
+                            <div class="border-b border-slate-200 pb-4">
+                                <span class="text-xs font-bold text-blue-600 tracking-widest uppercase">Section 3.1 & 4.0</span>
+                                <h2 class="text-2xl font-bold text-slate-900 mt-1 heading-font">Proposed Resource Deployment</h2>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <!-- Personnel Section -->
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 border-b border-slate-200 pb-2">Mandatory Manpower Allocation</h4>
+                                    <div class="bg-white border border-slate-200 rounded shadow-sm overflow-hidden">
+                                        <table class="w-full text-sm text-left">
+                                            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                                <tr>
+                                                    <th class="px-4 py-3">Role</th>
+                                                    <th class="px-4 py-3 text-center">Headcount</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                                <tr><td class="px-4 py-3 font-medium">Professional Supervisors</td><td class="px-4 py-3 text-center font-bold">02</td></tr>
+                                                <tr><td class="px-4 py-3 font-medium">Certified Electrician</td><td class="px-4 py-3 text-center font-bold">01</td></tr>
+                                                <tr><td class="px-4 py-3 font-medium">Dedicated Sweepers</td><td class="px-4 py-3 text-center font-bold">06</td></tr>
+                                                <tr><td class="px-4 py-3 font-medium">Dedicated Cleaners</td><td class="px-4 py-3 text-center font-bold">02</td></tr>
+                                                <tr><td class="px-4 py-3 font-medium">Unskilled Workers</td><td class="px-4 py-3 text-center font-bold">03</td></tr>
+                                                <tr class="bg-blue-50"><td class="px-4 py-3 font-bold text-blue-800">Total Force Deployed</td><td class="px-4 py-3 text-center font-bold text-blue-800 text-lg">14</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p class="text-xs text-rose-600 mt-3 font-medium"><i class="fa-solid fa-circle-exclamation"></i> We acknowledge and accept the penalty of ₹100.00 per day, per person for any unapproved absenteeism.</p>
+                                </div>
+
+                                <!-- Tools Section -->
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 border-b border-slate-200 pb-2">Mandatory Tools & Tackles</h4>
+                                    <p class="text-sm text-slate-600 mb-4 leading-relaxed">Aditi Development shall provide all required tools at no additional cost (including fuel and operators) for the entire contract duration.</p>
+                                    
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div class="bg-white p-3 rounded border border-slate-200 shadow-sm flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-water"></i></div>
+                                            <span class="text-xs font-semibold text-slate-700">Water Jet Machines</span>
+                                        </div>
+                                        <div class="bg-white p-3 rounded border border-slate-200 shadow-sm flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-dolly"></i></div>
+                                            <span class="text-xs font-semibold text-slate-700">06 Wheelbarrows</span>
+                                        </div>
+                                        <div class="bg-white p-3 rounded border border-slate-200 shadow-sm flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-trash-can"></i></div>
+                                            <span class="text-xs font-semibold text-slate-700">12 Movable Dustbins (80-100L)</span>
+                                        </div>
+                                        <div class="bg-white p-3 rounded border border-slate-200 shadow-sm flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-gas-pump"></i></div>
+                                            <span class="text-xs font-semibold text-slate-700">Fuel & Consumables</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                },
+                speakerNotes: `
+                    <p><strong>Commitment to Accountability:</strong> Highlighting our acceptance of the Rs 100/day penalty clause shows that we are serious about maintaining full headcount.</p>
+                    <p><strong>Self-Funded Operations:</strong> Explicitly state that the heavy machinery, fuel, and operators are 100% funded by Aditi Development. We are not expecting BSCL to provide basic infrastructure beyond the physical site.</p>
+                `
+            },
+            {
+                title: "Financial Feasibility & Revenue Projection",
+                render: function() {
+                    return `
+                        <div class="space-y-6">
+                            <div class="border-b border-slate-200 pb-2 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+                                <div>
+                                    <span class="text-xs font-bold text-blue-600 tracking-widest uppercase">Section 5 & 7</span>
+                                    <h2 class="text-2xl font-bold text-slate-900 mt-1 heading-font">Revenue Simulation Model</h2>
+                                </div>
+                                <div class="text-right bg-blue-50 border border-blue-200 px-4 py-2 rounded">
+                                    <span class="text-[10px] text-blue-700 font-bold uppercase block tracking-wider">Government Reserve Bid</span>
+                                    <span class="text-base text-blue-900 font-bold">₹30,00,000 / Year</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                <!-- Structural Expense Justification -->
+                                <div class="bg-white border border-slate-200 rounded p-5 shadow-sm space-y-4">
+                                    <h4 class="text-sm font-bold text-slate-900 uppercase border-b border-slate-100 pb-2">Projected Annual Expenditure</h4>
+                                    <div class="space-y-2 text-sm text-slate-600">
+                                        <div class="flex justify-between border-b border-slate-100 pb-1"><span>Manpower Operations (14 Staff)</span> <span class="font-semibold text-slate-800">₹19,75,272</span></div>
+                                        <div class="flex justify-between border-b border-slate-100 pb-1"><span>Electricity (15.63 KW + Festivals)</span> <span class="font-semibold text-slate-800">₹6,40,680</span></div>
+                                        <div class="flex justify-between border-b border-slate-100 pb-1"><span>Contingency (2%)</span> <span class="font-semibold text-slate-800">₹60,000</span></div>
+                                        <div class="flex justify-between pt-1">
+                                            <span class="font-bold text-slate-800">Total Operating Expenditure</span> 
+                                            <span class="font-bold text-rose-600">₹26,75,952</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 italic mt-2">Based on BSCL's official estimations incorporating a 20% profit margin logic to arrive at the ₹30L base bid.</p>
+                                </div>
+
+                                <!-- Interactive Revenue Modeling -->
+                                <div class="bg-slate-50 border border-slate-200 rounded p-5 shadow-inner flex flex-col justify-between">
+                                    <h4 class="text-sm font-bold text-slate-900 uppercase mb-4 flex items-center justify-between">
+                                        <span>Dynamic Revenue Forecaster</span>
+                                        <i class="fa-solid fa-sliders text-blue-600"></i>
+                                    </h4>
+                                    
+                                    <div class="space-y-4 mb-6">
+                                        <div class="space-y-1">
+                                            <div class="flex justify-between text-xs font-medium text-slate-700">
+                                                <span>Daily Toilet/Urinal Footfall</span>
+                                                <span id="val-toilet-users" class="font-bold">400</span>
+                                            </div>
+                                            <input type="range" id="slider-toilet-users" min="50" max="1000" value="400" oninput="updateRevenueModel()" class="w-full h-1.5 bg-slate-300 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                                        </div>
+                                        <div class="space-y-1">
+                                            <div class="flex justify-between text-xs font-medium text-slate-700">
+                                                <span>Fixed Shops Occupancy (Qty)</span>
+                                                <span id="val-fixed-shops" class="font-bold">70</span>
+                                            </div>
+                                            <input type="range" id="slider-fixed-shops" min="10" max="150" value="70" oninput="updateRevenueModel()" class="w-full h-1.5 bg-slate-300 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                                        </div>
+                                        <div class="space-y-1">
+                                            <div class="flex justify-between text-xs font-medium text-slate-700">
+                                                <span>Temporary Kiosks Occupancy (Qty)</span>
+                                                <span id="val-temp-shops" class="font-bold">200</span>
+                                            </div>
+                                            <input type="range" id="slider-temp-shops" min="50" max="400" value="200" oninput="updateRevenueModel()" class="w-full h-1.5 bg-slate-300 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white border border-slate-200 p-3 rounded">
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-xs font-bold text-slate-500 uppercase">Projected Annual Revenue:</span>
+                                            <span id="out-annual" class="text-xl font-black text-emerald-600">₹58,32,000</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                },
+                speakerNotes: `
+                    <p><strong>Financial Prudence:</strong> We are demonstrating to the board that we have thoroughly analyzed their math. We acknowledge the ₹26.75L expenditure burden (including ₹6.4L in electricity and ₹19.75L in salaries).</p>
+                    <p><strong>Revenue Viability:</strong> Use the interactive forecaster to prove that even with moderate footfall (matching their baseline model), the project easily generates ₹58.32L annually. This ensures Aditi Development will comfortably cover the ₹30L bid, all utility expenses, and secure a healthy margin without defaulting.</p>
+                `
+            },
+            {
+                title: "Strategic Infrastructure Enhancements",
+                render: function() {
+                    return `
+                        <div class="space-y-6">
+                            <div class="border-b border-slate-200 pb-4 flex justify-between items-end">
+                                <div>
+                                    <span class="text-xs font-bold text-blue-600 tracking-widest uppercase">Section 33, 34 & 35</span>
+                                    <h2 class="text-2xl font-bold text-slate-900 mt-1 heading-font">Proposed Value-Added Developments</h2>
+                                </div>
+                                <span class="hidden sm:inline-block text-xs bg-amber-100 text-amber-800 border border-amber-300 px-3 py-1 rounded font-bold uppercase tracking-wide">H-1 Bid Strategy</span>
+                            </div>
+
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                To maximize site utilization, public benefit, and to support our H-1 auction positioning, Aditi Development proposes the following privately-funded enhancements, subject to BSCL approval and required departmental NOCs.
+                            </p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
+                                <div class="bg-white border border-slate-200 p-5 rounded shadow-sm hover:shadow-md transition-shadow">
+                                    <div class="w-10 h-10 rounded bg-blue-50 text-blue-600 flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-store"></i></div>
+                                    <h4 class="text-sm font-bold text-slate-900 mb-2">Permanent Retail Structures</h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Development of fabricated, aesthetically uniform permanent shops at suitable ghat locations to elevate the visitor shopping experience and stabilize revenue collection.</p>
+                                </div>
+
+                                <div class="bg-white border border-slate-200 p-5 rounded shadow-sm hover:shadow-md transition-shadow">
+                                    <div class="w-10 h-10 rounded bg-cyan-50 text-cyan-600 flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-ship"></i></div>
+                                    <h4 class="text-sm font-bold text-slate-900 mb-2">Ganga Boating Facilities</h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Implementation of secure boating facilities in the Ganga waters adjacent to the ghats. Our legal team will handle the procurement of all necessary maritime NOCs.</p>
+                                </div>
+
+                                <div class="bg-white border border-slate-200 p-5 rounded shadow-sm hover:shadow-md transition-shadow">
+                                    <div class="w-10 h-10 rounded bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-child-reaching"></i></div>
+                                    <h4 class="text-sm font-bold text-slate-900 mb-2">Public Amenities Expansion</h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">Integration of high-quality food kiosks, dedicated children's play equipment, open/closed gymnasiums, and library study areas at zero cost to the Authority.</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                },
+                speakerNotes: `
+                    <p><strong>The "H-1" Justification:</strong> This slide separates us from contractors who just want to sweep the floors. We are proposing a comprehensive urban development partnership.</p>
+                    <p><strong>Cost Relief for BSCL:</strong> Emphasize the phrase "at zero cost to the Authority." We are taking on the CapEx for these developments to drive footfall, which ultimately makes our high bid sustainable.</p>
+                `
+            },
+            {
+                title: "Financial Guarantees & Obligations",
+                render: function() {
+                    return `
+                        <div class="space-y-6">
+                            <div class="border-b border-slate-200 pb-4">
+                                <span class="text-xs font-bold text-blue-600 tracking-widest uppercase">Contractual Directives</span>
+                                <h2 class="text-2xl font-bold text-slate-900 mt-1 heading-font">Guarantees & Cost Obligations</h2>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <div class="bg-white border-l-4 border-l-blue-600 border-y border-r border-slate-200 p-4 rounded-r shadow-sm">
+                                        <h4 class="text-sm font-bold text-slate-900 mb-1">Performance Security & Initialization</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed">Aditi Development commits to depositing the Demand Draft for 10% of the agreement amount alongside the complete first-year payment within 15 days of the LOA issuance.</p>
+                                    </div>
+                                    <div class="bg-white border-l-4 border-l-cyan-600 border-y border-r border-slate-200 p-4 rounded-r shadow-sm">
+                                        <h4 class="text-sm font-bold text-slate-900 mb-1">Contract Tenure & Escalation</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed">We acknowledge the 36-month baseline term, the non-withdrawal clause for the first 12 months, and the mandated 5% compound annual increment formula for extended years.</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-50 border border-slate-200 rounded p-6 shadow-inner flex flex-col justify-center text-center space-y-4">
+                                    <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto shadow-sm">
+                                        <i class="fa-solid fa-bolt"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-base font-bold text-slate-900 mb-2">Absolute Utility Accountability</h4>
+                                        <p class="text-sm text-slate-600 leading-relaxed">
+                                            We assume 100% financial liability for all electricity charges, encompassing administrative offices, high-mast grids (12.80 KW), water motors, and public amenities. 
+                                            <br><br>
+                                            We guarantee the submission of a "No Dues Certificate" upon contract completion.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                },
+                speakerNotes: `
+                    <p><strong>Resolving Government Pain Points:</strong> Utility bill defaults are a massive headache for municipal corporations. Dedicating a large segment of this slide to explicitly state that we will pay the high-mast and pump electric bills puts the committee at ease.</p>
+                    <p><strong>Ready Capital:</strong> Affirming that the 10% Performance Security and full Year 1 payment will be provided within 15 days proves our firm's immediate liquidity.</p>
+                `
+            },
+            {
+                title: "Governance, Security & Reporting",
+                render: function() {
+                    return `
+                        <div class="space-y-6">
+                            <div class="border-b border-slate-200 pb-4">
+                                <span class="text-xs font-bold text-blue-600 tracking-widest uppercase">Section 8 & 36-38</span>
+                                <h2 class="text-2xl font-bold text-slate-900 mt-1 heading-font">Oversight, Safety & Reporting Mechanisms</h2>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider border-b border-slate-200 pb-2">Operational Safeguards</h4>
+                                    
+                                    <div class="bg-white border border-slate-200 p-4 rounded shadow-sm">
+                                        <h5 class="text-xs font-bold text-slate-800 mb-1 flex items-center gap-2"><i class="fa-solid fa-shield-halved text-blue-600"></i> Site Security & Material Control</h5>
+                                        <p class="text-[11px] text-slate-600 leading-relaxed">Continuous deployment of safety guards. Strict enforcement prohibiting the storage, sale, or use of objectionable materials. We acknowledge BSCL's right to terminate with one month's notice for non-compliance.</p>
+                                    </div>
+
+                                    <div class="bg-white border border-slate-200 p-4 rounded shadow-sm">
+                                        <h5 class="text-xs font-bold text-slate-800 mb-1 flex items-center gap-2"><i class="fa-solid fa-screwdriver-wrench text-amber-600"></i> Civil & Electrical Liability</h5>
+                                        <p class="text-[11px] text-slate-600 leading-relaxed">Aditi Development assumes full liability for safety-related incidents, mishaps, and the cost of repairing civil and electrical items. Handover to BSCL will be in original condition.</p>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider border-b border-slate-200 pb-2 mb-4">Mandated Daily Inspection Protocol</h4>
+                                    <div class="bg-slate-50 border border-slate-200 rounded p-4 text-[10px] sm:text-xs">
+                                        <p class="font-medium text-slate-700 mb-2">To be executed daily by Aditi Dev. Authorized Manager:</p>
+                                        <table class="w-full text-left bg-white border border-slate-200">
+                                            <thead class="bg-slate-100 text-slate-600">
+                                                <tr><th class="p-2 border-b">Component</th><th class="p-2 border-b text-center">Status Check</th></tr>
+                                            </thead>
+                                            <tbody class="text-slate-600 divide-y divide-slate-100">
+                                                <tr><td class="p-2">High Mast Lights (08)</td><td class="p-2 text-center text-blue-500"><i class="fa-regular fa-square-check"></i></td></tr>
+                                                <tr><td class="p-2">Toilet Blocks & Solar Lights</td><td class="p-2 text-center text-blue-500"><i class="fa-regular fa-square-check"></i></td></tr>
+                                                <tr><td class="p-2">Ghat Zones I, II & III (Barari)</td><td class="p-2 text-center text-blue-500"><i class="fa-regular fa-square-check"></i></td></tr>
+                                                <tr><td class="p-2">Park Area & Ghat (Jogsar)</td><td class="p-2 text-center text-blue-500"><i class="fa-regular fa-square-check"></i></td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 flex justify-between items-center mt-4">
+                                <span class="text-xs text-slate-500 font-medium">End of Technical & Operational Proposal</span>
+                                <span class="bg-blue-700 text-white px-5 py-2 rounded text-xs font-bold shadow-md"><i class="fa-solid fa-check-double mr-2"></i> Document Verified</span>
+                            </div>
+                        </div>
+                    `;
+                },
+                speakerNotes: `
+                    <p><strong>Final Closing Argument:</strong> Conclude by emphasizing our commitment to transparency and governance. Showing the exact layout of their required Daily Inspection Report proves we are ready to operate on Day 1.</p>
+                    <p><strong>Safety & Ethics:</strong> Acknowledge clause 36 and 37 regarding the prohibition of objectionable materials and BSCL's termination rights. This displays humility, adherence to rule of law, and profound corporate responsibility.</p>
+                `
+            }
+        ];
+
+        // Global state variables
+        let currentSlide = 0;
+        let isSpeakerNotesOpen = true;
+        let isAutoplayActive = false;
+        let autoplayTimer = null;
+        let activeGhat = 'barari';
+
+        // Initialize presentation playground
+        window.onload = function() {
+            renderDropdown();
+            renderDots();
+            loadSlide(0);
+        };
+
+        // Render drop-down selector list
+        function renderDropdown() {
+            const selector = document.getElementById('slide-selector');
+            selector.innerHTML = '';
+            slides.forEach((slide, index) => {
+                const opt = document.createElement('option');
+                opt.value = index;
+                opt.textContent = `Section ${index + 1}: ${slide.title}`;
+                selector.appendChild(opt);
+            });
+        }
+
+        // Render central navigator dots
+        function renderDots() {
+            const container = document.getElementById('slide-dots-container');
+            container.innerHTML = '';
+            slides.forEach((_, index) => {
+                const dot = document.createElement('button');
+                dot.className = `w-2.5 h-2.5 rounded-full transition-all cursor-pointer ${index === currentSlide ? 'bg-blue-600 w-8' : 'bg-slate-300 hover:bg-slate-400'}`;
+                dot.title = `Go to Slide ${index + 1}`;
+                dot.onclick = () => jumpToSlide(index);
+                container.appendChild(dot);
+            });
+        }
+
+        // Display current active slide
+        function loadSlide(index) {
+            currentSlide = index;
+            const container = document.getElementById('slide-content-wrapper');
+            
+            // Slide transition animation hook
+            container.className = 'slide-enter';
+            
+            setTimeout(() => {
+                // Load core slide layout
+                container.innerHTML = slides[currentSlide].render();
+                
+                // Keep dropdown selection matched
+                document.getElementById('slide-selector').value = currentSlide;
+                
+                // Keep fractions and navigation buttons updated
+                document.getElementById('slide-fraction-indicator').textContent = `${currentSlide + 1} / ${slides.length}`;
+                document.getElementById('prev-btn').disabled = currentSlide === 0;
+                document.getElementById('next-btn').innerHTML = currentSlide === slides.length - 1 ? 'Conclude Presentation' : 'Next Section <i class="fa-solid fa-arrow-right"></i>';
+                
+                // Reload speaker notes panel
+                document.getElementById('dynamic-speaker-notes').innerHTML = slides[currentSlide].speakerNotes;
+                
+                // Trigger sub-components on load if required
+                runSlideHooks();
+                
+                // Render active dot styles
+                renderDots();
+                
+                // Show slide
+                container.className = 'slide-active';
+            }, 250); // slight delay for smooth fade
+        }
+
+        // Trigger slide internal UI configurations
+        function runSlideHooks() {
+            if (currentSlide === 1) {
+                renderAssetMatrix();
+            } else if (currentSlide === 5) {
+                updateRevenueModel();
+            }
+        }
+
+        // Navigate slide left/right
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                loadSlide(currentSlide + 1);
+            } else {
+                loadSlide(0);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                loadSlide(currentSlide - 1);
+            }
+        }
+
+        function jumpToSlide(index) {
+            loadSlide(parseInt(index));
+        }
+
+        // Slide 2: Asset switch implementation
+        function toggleAssetGhat(type) {
+            activeGhat = type;
+            const barariBtn = document.getElementById('ghat-btn-barari');
+            const jogsarBtn = document.getElementById('ghat-btn-jogsar');
+            
+            if (activeGhat === 'barari') {
+                barariBtn.className = "px-4 py-2 rounded text-sm font-bold transition-all cursor-pointer bg-blue-700 text-white shadow";
+                jogsarBtn.className = "px-4 py-2 rounded text-sm font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900";
+            } else {
+                barariBtn.className = "px-4 py-2 rounded text-sm font-bold transition-all cursor-pointer text-slate-600 hover:text-slate-900";
+                jogsarBtn.className = "px-4 py-2 rounded text-sm font-bold transition-all cursor-pointer bg-blue-700 text-white shadow";
+            }
+            renderAssetMatrix();
+        }
+
+        function renderAssetMatrix() {
+            const target = document.getElementById('asset-matrix-content');
+            if (activeGhat === 'barari') {
+                target.innerHTML = `
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4 text-xs">
+                        <div class="p-4 bg-white border border-slate-200 rounded shadow-sm">
+                            <span class="text-slate-500 block uppercase font-bold text-[10px] mb-1">Boundary Wall</span>
+                            <span class="text-slate-900 font-bold text-sm block">1,000 m</span>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-200 rounded shadow-sm">
+                            <span class="text-slate-500 block uppercase font-bold text-[10px] mb-1">Ghat Steps Length</span>
+                            <span class="text-slate-900 font-bold text-sm block">652 m</span>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-200 rounded shadow-sm">
+                            <span class="text-slate-500 block uppercase font-bold text-[10px] mb-1">Toilet Blocks</span>
+                            <span class="text-slate-900 font-bold text-sm block">2 Units (w/ changing rms)</span>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-200 rounded shadow-sm">
+                            <span class="text-slate-500 block uppercase font-bold text-[10px] mb-1">High-mast Lights</span>
+                            <span class="text-slate-900 font-bold text-sm block">8 Stations</span>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-200 rounded shadow-sm col-span-2">
+                            <span class="text-slate-500 block uppercase font-bold text-[10px] mb-1">Promenade Length & Facilities</span>
+                            <span class="text-slate-900 font-bold text-sm block">652 m (Includes Viewing Points & Aarti Space)</span>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-200 rounded shadow-sm col-span-2">
+                            <span class="text-slate-500 block uppercase font-bold text-[10px] mb-1">SS Dustbins / SS Handrails</span>
+                            <span class="text-slate-900 font-bold text-sm block">15 Locations / 652 m</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                target.innerHTML = `
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4 text-xs">
+                        <div class="p-4 bg-white border border-slate-200 rounded shadow-sm">
+                            <span class="text-slate-500 block uppercase font-bold text-[10px] mb-1">Boundary Wall</span>
+                            <span class="text-slate-900 font-bold text-sm block">381 m</span>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-200 rounded shadow-sm">
+                            <span class="text-slate-500 block uppercase font-bold text-[10px] mb-1">Ghat / Promenade</span>
+                            <span class="text-slate-900 font-bold text-sm block">225 m</span>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-200 rounded shadow-sm">
+                            <span class="text-slate-500 block uppercase font-bold text-[10px] mb-1">Drainage system</span>
+                            <span class="text-slate-900 font-bold text-sm block">167 m</span>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-200 rounded shadow-sm">
+                            <span class="text-slate-500 block uppercase font-bold text-[10px] mb-1">Solar light poles</span>
+                            <span class="text-slate-900 font-bold text-sm block">43 Poles</span>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-200 rounded shadow-sm col-span-2">
+                            <span class="text-slate-500 block uppercase font-bold text-[10px] mb-1">Toilet Blocks / Changing Rms</span>
+                            <span class="text-slate-900 font-bold text-sm block">1 Unit / 4 Units</span>
+                        </div>
+                        <div class="p-4 bg-white border border-slate-200 rounded shadow-sm col-span-2">
+                            <span class="text-slate-500 block uppercase font-bold text-[10px] mb-1">Walkway in Park / Entrance Gates</span>
+                            <span class="text-slate-900 font-bold text-sm block">220 m / 2 Nos</span>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Slide 6: Calculator models
+        function updateRevenueModel() {
+            const toiletCount = parseInt(document.getElementById('slider-toilet-users').value);
+            const fixedCount = parseInt(document.getElementById('slider-fixed-shops').value);
+            const tempCount = parseInt(document.getElementById('slider-temp-shops').value);
+
+            // Update on-screen sliders dynamic texts
+            document.getElementById('val-toilet-users').textContent = toiletCount;
+            document.getElementById('val-fixed-shops').textContent = fixedCount;
+            document.getElementById('val-temp-shops').textContent = tempCount;
+
+            // Mathematical calculation logic matching Section 5 and 7 pricing:
+            const toiletRev = toiletCount * 10;
+            const urinalRev = toiletCount * 5;
+            const dressingRev = 200 * 10; // Baseline assumed from document
+            
+            // Shops normalized per day:
+            const fixedDailyRev = fixedCount * (2100 / 30);
+            const tempDailyRev = tempCount * 20;
+
+            const totalDaily = toiletRev + urinalRev + dressingRev + fixedDailyRev + tempDailyRev;
+            const totalMonthly = totalDaily * 30;
+            const totalAnnual = totalMonthly * 12;
+
+            // Inject projections
+            document.getElementById('out-annual').textContent = '₹' + Math.round(totalAnnual).toLocaleString('en-IN');
+        }
+
+        // Toggle Speaker notes drawer view
+        function toggleSpeakerNotes() {
+            const drawer = document.getElementById('speaker-notes-drawer');
+            const toggleText = document.getElementById('notes-btn-text');
+            
+            if (isSpeakerNotesOpen) {
+                drawer.style.display = 'none';
+                toggleText.textContent = 'View Proposal Rationale';
+            } else {
+                drawer.style.display = 'flex';
+                toggleText.textContent = 'Hide Proposal Rationale';
+            }
+            isSpeakerNotesOpen = !isSpeakerNotesOpen;
+        }
+
+        // Autoplay logic
+        function toggleAutoplay() {
+            const btn = document.getElementById('autoplay-btn');
+            if (isAutoplayActive) {
+                clearInterval(autoplayTimer);
+                btn.className = "flex items-center justify-center gap-2 py-2 rounded bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 transition-all cursor-pointer font-medium shadow-sm";
+                btn.innerHTML = '<i class="fa-solid fa-play text-emerald-600"></i> Autoplay';
+            } else {
+                btn.className = "flex items-center justify-center gap-2 py-2 rounded bg-slate-800 border border-slate-700 hover:bg-slate-900 text-white transition-all cursor-pointer font-medium shadow-sm";
+                btn.innerHTML = '<i class="fa-solid fa-stop text-rose-400"></i> Stop Play';
+                autoplayTimer = setInterval(() => {
+                    nextSlide();
+                }, 5000);
+            }
+            isAutoplayActive = !isAutoplayActive;
+        }
+
+        // Reset all interactive indicators
+        function resetCalculator() {
+            if (currentSlide === 5) {
+                document.getElementById('slider-toilet-users').value = 400;
+                document.getElementById('slider-fixed-shops').value = 70;
+                document.getElementById('slider-temp-shops').value = 200;
+                updateRevenueModel();
+            }
+        }
+
+        // Keyboard hotkeys mapping
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>
